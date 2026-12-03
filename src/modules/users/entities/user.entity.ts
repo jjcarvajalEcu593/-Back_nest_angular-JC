@@ -1,5 +1,6 @@
 import { Persona } from "../../persona/entities/persona.entity";
-import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Role } from "../../role/entities/role.entity"; // Verifica que esta ruta coincida
+import { Column, Entity, JoinColumn, ManyToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class User {
@@ -18,5 +19,8 @@ export class User {
 
     @OneToOne(()=>Persona, persona=>persona.user,{cascade:true})
     persona:Persona;
+
+    @ManyToMany(() => Role, (role) => role.users)
+    roles: Role[];
 
 }

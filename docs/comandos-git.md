@@ -138,3 +138,17 @@ npm run migration:generate --name=persona__table
 npm run migration:generate --name=update_persona
 
 npm run migration:generate --name=update_all
+
+npm run migration:generate --name=create_producto_table
+
+npm run migration:generate --name=create_role_user_table
+
+npx nest g res modules/producto
+npx nest g res modules/role
+npx nest g res modules/cliente
+npx nest g res modules/pedido
+
+npm run migration:generate --name=create_pedidoproducto_table
+
+npm run migration:generate --name=create_all
+npm run migration:run
